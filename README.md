@@ -4,6 +4,11 @@ Final project for **Lab in Data Analysis (62010)**, Braude College of Engineerin
 
 **Team:** Dean Baranes, Shon Azulay
 
+## What is EDA?
+**EDA (Exploratory Data Analysis)** is the first step of working with data:
+getting to know the dataset – cleaning it, summarizing it and visualizing it –
+to find patterns, problems and relationships before drawing conclusions.
+
 ## Dataset
 - **Name:** NYC Property Sales
 - **Source:** [Kaggle](https://www.kaggle.com/datasets/new-york-city/nyc-property-sales), originally published by the NYC Department of Finance (Rolling Sales)
