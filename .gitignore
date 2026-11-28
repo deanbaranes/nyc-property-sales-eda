@@ -1,0 +1,10 @@
+# Course document (not public)
+*.pdf
+
+# Local-only files
+data/raw/
+project_explained.html
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
