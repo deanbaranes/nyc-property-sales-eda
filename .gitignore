@@ -8,3 +8,6 @@ project_explained.html
 # Python / Jupyter
 __pycache__/
 .ipynb_checkpoints/
+
+# Hebrew presentation guide (for the team only)
+presentation_guide_he.html

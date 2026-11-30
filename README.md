@@ -21,7 +21,7 @@ Specific questions (notebook section 8):
 5. Does the gap between boroughs remain when we compare the same property type?
 6. Which explains more of the price: the borough or the neighborhood?
 7. Is the price gap between coops and condos the same in every borough?
-8. Does an extra square foot add the same amount to the price in every borough?
+8. How does the price per sq ft change with the size of the home, and is it the same in every borough?
 9. Are mixed-use buildings cheaper or more expensive per sq ft than residential buildings?
 10. Did prices really go up during the year, or were more expensive properties sold toward the end?
 11. Is the price increase similar in all boroughs?
@@ -37,9 +37,8 @@ Specific questions (notebook section 8):
 ├── nyc_property_sales_eda.ipynb     # analysis notebook (with outputs)
 ├── data/
 │   ├── nyc-rolling-sales.csv        # original dataset from Kaggle
-│   ├── nyc_sales_clean.csv          # cleaned market sales, created by the notebook
-│   └── nyc_zip_areas.geojson        # NYC ZIP code areas (NYC Open Data), used for the map
-├── figures/                         # plots saved by the notebook, including map_interactive.html
+│   └── nyc_sales_clean.csv          # cleaned market sales, created by the notebook
+├── figures/                         # plots saved by the notebook
 ├── submission/                      # submission document and presentation slides
 └── README.md
 ```
@@ -52,11 +51,10 @@ jupyter notebook nyc_property_sales_eda.ipynb
 
 ## Main Findings
 1. Location has the strongest effect on price. The median price in Manhattan ($999K) is 2.4 times the Bronx ($418K),
-   and the neighborhood explains more of the price than the borough (35% vs. 21%).
+   and inside the same borough the gap between neighborhoods is even larger (8 times in Manhattan).
 2. Larger homes cost more, but less per sq ft. Building age has no overall effect, because older buildings sold for more
    in Brooklyn and for less in Queens and Staten Island.
-3. The median price went up by 13% between the first and last three months. About a third of this comes from a change
-   in the type of properties sold.
+3. The median price went up by 13% between the first and last three months, and it went up within each property type as well.
 4. About 30% of the records are not market sales, and the boroughs record them differently ($0 or no price).
 5. A coop costs about half of a condo, except in the Bronx.
 
