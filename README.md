@@ -1,30 +1,46 @@
 # NYC Property Sales – Exploratory Data Analysis
 
-Final project for **Lab in Data Analysis (62010)**, Braude College of Engineering.
+Final project in Lab in Data Analysis (62010), Braude College of Engineering.
 
-**Team:** Dean Baranes, Shon Azulay
-
-## What is EDA?
-**EDA (Exploratory Data Analysis)** is the first step of working with data:
-getting to know the dataset – cleaning it, summarizing it and visualizing it –
-to find patterns, problems and relationships before drawing conclusions.
+Students: Dean Baranes, Shon Azulay
 
 ## Dataset
-- **Name:** NYC Property Sales
-- **Source:** [Kaggle](https://www.kaggle.com/datasets/new-york-city/nyc-property-sales), originally published by the NYC Department of Finance (Rolling Sales)
-- **Size:** 84,548 rows, 22 columns
-- **Period:** September 2016 – August 2017
-- **Content:** every building or apartment unit sold in New York City over 12 months, including borough, neighborhood, building class, size, year built, sale price and sale date.
+NYC Property Sales from [Kaggle](https://www.kaggle.com/datasets/new-york-city/nyc-property-sales), published by the
+NYC Department of Finance (Rolling Sales). The file has 84,548 rows and 22 columns and covers property sales in New York City
+from September 2016 to August 2017, including borough, neighborhood, building class, size, year built, sale price and sale date.
+
+## Research Questions
+General questions (notebook sections 5–7):
+1. Which factors explain the price of a property: location, size, type or age?
+2. How different are prices and price per sq ft across boroughs and neighborhoods?
+3. Is there seasonality or a trend in the number of sales and in prices?
+4. Are newer buildings sold at higher prices than older ones?
+
+Specific questions (notebook section 8):
+
+5. Does the gap between boroughs remain when we compare the same property type?
+6. Which explains more of the price: the borough or the neighborhood?
+7. Is the price gap between coops and condos the same in every borough?
+8. Does an extra square foot add the same amount to the price in every borough?
+9. Are mixed-use buildings cheaper or more expensive per sq ft than residential buildings?
+10. Did prices really go up during the year, or were more expensive properties sold toward the end?
+11. Is the price increase similar in all boroughs?
+12. What changes in the summer: the number of sales, the type of properties sold, or the prices?
+13. Is there an effect of building age inside each borough and property type?
+14. How many properties were sold twice during the year, and how did the price change?
+15. How often does the building class change after a sale?
+16. In which property types and neighborhoods are non-market transfers most common?
 
 ## Repository Structure
 ```
 .
-├── nyc_property_sales_eda.ipynb        # main analysis notebook (with outputs)
+├── nyc_property_sales_eda.ipynb     # analysis notebook (with outputs)
 ├── data/
-│   ├── nyc-rolling-sales.csv           # dataset as downloaded from Kaggle
-│   ├── nyc_sales_clean.csv             # cleaned market sales (output of the notebook)
-│   └── raw/                            # local backup of the original file (not in the repo)
-├── figures/                            # plots saved by the notebook
+│   ├── nyc-rolling-sales.csv        # original dataset from Kaggle
+│   ├── nyc_sales_clean.csv          # cleaned market sales, created by the notebook
+│   └── nyc_zip_areas.geojson        # NYC ZIP code areas (NYC Open Data), used for the map
+├── figures/                         # plots saved by the notebook, including map_interactive.html
+├── submission/                      # submission document and presentation slides
 └── README.md
 ```
 
@@ -34,22 +50,15 @@ pip install pandas numpy matplotlib seaborn plotly scikit-learn jupyter
 jupyter notebook nyc_property_sales_eda.ipynb
 ```
 
-## Project Steps
-1. Data understanding (including hidden missing values)
-2. Data cleaning and preparation (types, duplicates, missing-data patterns, KNN imputation, outliers)
-3. Data transformation (feature engineering, encoding, scaling)
-4. Data merging (borough lookup table with `merge()`)
-5. Data exploration (statistics, distributions, correlations)
-6. Data visualization (static + interactive Plotly)
-7. Aggregation and grouping (`groupby`, pivot tables, crosstabs)
-8. Insights and conclusion
+## Main Findings
+1. Location has the strongest effect on price. The median price in Manhattan ($999K) is 2.4 times the Bronx ($418K),
+   and the neighborhood explains more of the price than the borough (35% vs. 21%).
+2. Larger homes cost more, but less per sq ft. Building age has no overall effect, because older buildings sold for more
+   in Brooklyn and for less in Queens and Staten Island.
+3. The median price went up by 13% between the first and last three months. About a third of this comes from a change
+   in the type of properties sold.
+4. About 30% of the records are not market sales, and the boroughs record them differently ($0 or no price).
+5. A coop costs about half of a condo, except in the Bronx.
 
-## Key Findings
-1. **Location drives price:** Manhattan's median price ($999K) is 2.4× the Bronx ($418K); for one-family homes the gap is 6.7×.
-2. **Size matters, age does not:** Spearman correlation of log price with square feet is 0.50, with building age ≈ 0.
-3. **Rising market:** the monthly median price rose ~17% ($600K → $700K) over the year, with a peak in activity in June.
-4. **Missing data is administrative:** ~30% of records are not market sales, and boroughs record them differently ($0 vs. missing).
-5. **Coops are about half the price of condos** (median $429K vs. $900K).
-
-## AI Usage Disclosure
-Claude Code (Anthropic) was used to assist with dataset selection, code drafting and documentation. All steps were reviewed and verified by the team.
+## Use of AI
+We used Claude Code as an assistant for parts of the code and documentation. We reviewed and ran all of the work ourselves.
