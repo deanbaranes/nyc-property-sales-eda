@@ -41,7 +41,7 @@ Specific questions (notebook section 8):
 16. Where are non-market transfers most common?
 17. How much of the price differences does each factor explain: neighborhood, property type, borough, age or month of sale?
 18. Why do so few homes sell for just over $1 million?
-19. Is Manhattan more expensive than the Bronx because of its homes (their type, size or age)?
+19. Does the same home cost more in some boroughs? (comparing properties of the same type, size and age, with the Bronx as the base)
 20. What goes together with higher prices: the income of the area or its distance from Midtown Manhattan?
 
 ## Repository Structure
